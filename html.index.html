@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDDYAG VILLA HOLIDAY RESORT - 3 Star Experience</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#10b981', // Emerald 500
+                        'secondary-gold': '#f59e0b', // Amber 500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for background and layout */
+        .bg-home {
+            background-image: url('https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-hotels-1at6u85.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Makes the background fixed while content scrolls */
+        }
+        .sidebar-link:hover {
+            transform: scale(1.05);
+            background-color: #059669; /* Emerald 600 */
+        }
+        /* Custom styling for clickable images */
+        .clickable-img {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .clickable-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Style for the modal (lightbox) */
+        .modal-overlay {
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-primary-green shadow-xl">
+        <div class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-white">UDDYAG VILLA</h1>
+            <p class="text-lg text-secondary-gold font-semibold italic hidden sm:block">A 3-Star Holiday Resort</p>
+        </div>
+    </header>
+
+    <!-- Main Content Layout (Sidebar and Content Area) -->
+    <main class="flex flex-1 min-h-0">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="w-full sm:w-64 bg-gray-800 p-4 text-white shadow-2xl flex-shrink-0">
+            <ul class="space-y-3">
+                <!-- Navigation Items -->
+                <li onclick="navigateTo('home')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 bg-primary-green text-center font-semibold" data-page="home">Home</li>
+                <li onclick="navigateTo('our_rooms')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="our_rooms">Our rooms</li>
+                <li onclick="navigateTo('facilities')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="facilities">Facilities</li>
+                <li onclick="navigateTo('room_images')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="room_images">Different types of images</li>
+                <li onclick="navigateTo('tourism')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="tourism">Tourism</li>
+                <li onclick="navigateTo('connections')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="connections">Connections</li>
+                <li onclick="navigateTo('contact_us')" class="sidebar-link cursor-pointer p-3 rounded-lg transition duration-200 hover:bg-emerald-600 text-center" data-page="contact_us">Contact us</li>
+            </ul>
+        </nav>
+
+        <!-- Dynamic Content Area -->
+        <section id="content-area" class="flex-1 p-6 sm:p-10 overflow-y-auto bg-white min-h-full">
+            <!-- Content will be rendered here by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Modal (Lightbox) Structure -->
+    <div id="imageModal" class="modal-overlay fixed inset-0 flex items-center justify-center p-4" onclick="closeModal()">
+        <div class="relative max-w-full max-h-full w-auto h-auto" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button class="absolute top-4 right-4 text-white text-5xl font-extrabold p-2 rounded-full leading-none z-50 transition duration-300 hover:text-red-500"
+                    onclick="closeModal()">
+                &times;
+            </button>
+            <!-- Image Container -->
+            <img id="modalImage" src="" alt="" class="max-w-full max-h-screen object-contain rounded-lg shadow-2xl transition duration-300 transform scale-100">
+            <!-- Image Caption/Alt Text -->
+            <p id="modalCaption" class="text-white text-center text-sm mt-3 px-6"></p>
+        </div>
+    </div>
+
+
+    <script>
+        const contentArea = document.getElementById('content-area');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+
+        // --- MODAL / LIGHTBOX LOGIC ---
+
+        function openModal(src, alt) {
+            modalImage.src = src;
+            modalImage.alt = alt;
+            modalCaption.textContent = alt || 'Enlarged View';
+            imageModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            imageModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- PAGE CONTENT DEFINITIONS ---
+
+        // Array of image URLs for the new Gallery page
+        const galleryImages = [
+            'https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-3m7faamh75-250.jpg',
+            'https://files.yappe.in/place/full/uddyag-villa-holiday-resort-10641617.webp',
+            'https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-x53jno3th6-250.jpg',
+            'https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-r8oknfmm6z-250.jpg',
+            'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=463358580727085',
+            'https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-hz0lr7gz49-250.jpg',
+            'https://images.jdmagicbox.com/comp/murshidabad/b8/9999p3482.3482.171225074626.z3b8/catalogue/green-world-resort-sargachi-ashram-murshidabad-resorts-5a38zll8tt.jpg',
+            'https://content.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-kk9orxph7v-250.jpg'
+        ];
+
+        const pages = {
+            // --- 1. HOME PAGE ---
+            home: `
+                <div class="bg-home p-6 sm:p-12 rounded-xl shadow-2xl mb-8 min-h-[400px] flex items-center justify-center">
+                    <div class="bg-black bg-opacity-60 p-6 sm:p-10 rounded-xl max-w-4xl">
+                        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 text-center">Welcome to UDDYAG VILLA HOLIDAY RESORT</h2>
+                        <p class="text-secondary-gold text-xl sm:text-2xl font-medium italic text-center">Your gateway to heritage and tranquility in Murshidabad.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-xl border-t-4 border-primary-green">
+                    <h3 class="text-3xl font-extrabold text-gray-800 mb-4">About Our Resort</h3>
+                    <blockquote class="text-lg italic text-gray-600 border-l-4 border-secondary-gold pl-4">
+                        "UDDYAG VILLA HOLIDAY RESORT is a famous Resort in the historical city Murshidabad. We welcome more than 1000 visitors in a season of festival. They come from different states as well as countries. We have Fooding, Lodging and Drinking facilities in our resort. The location and the architecture of our resort is too good as it is located beside Ganga River. We welcoming You to visit us and Stay. Thank You."
+                    </blockquote>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Our Beautiful Premises</h3>
+                    <!-- Image at the bottom of the home page - NOW CLICKABLE -->
+                    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=461743877555222&get_thumbnail=1"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/90EE90/000?text=Resort+View+Image';"
+                         alt="Exterior View of Uddyag Villa"
+                         class="w-full max-w-4xl mx-auto rounded-xl shadow-lg border-4 border-gray-100 clickable-img"
+                         onclick="openModal(this.src, this.alt)">
+                </div>
+            `,
+
+            // --- 2. OUR ROOMS PAGE ---
+            our_rooms: `
+                <h2 class="text-4xl font-extrabold text-primary-green mb-6 border-b pb-2">Our Rooms & Tariff</h2>
+
+                <div class="overflow-x-auto rounded-xl shadow-lg mb-8">
+                    <table class="min-w-full bg-white divide-y divide-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fare (INR)</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room Image</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            ${[
+                                { type: 'A/C Room (Single Bed)', fare: '1,400', img: 'https://content3.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-zoewzdqbpf.jpg' },
+                                { type: 'A/C Room (Double Bed)', fare: '1,700', img: 'https://content3.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-tnlssr7lrk.jpg' },
+                                { type: 'Non A/C Room (Single Bed)', fare: '800', img: 'https://content3.jdmagicbox.com/comp/murshidabad/c4/9999p3482.3482.161228131617.f3c4/catalogue/uddyag-villa-holiday-resort-murshidabad-ho-murshidabad-resorts-laorg58v1r.jpg' },
+                                { type: 'Dormitory (Per Bed)', fare: '500', img: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=463357897393820' }
+                            ].map(room => `
+                                <tr class="hover:bg-gray-50 transition duration-150">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${room.type}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-secondary-gold font-bold">₹ ${room.fare}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <!-- Image in table - NOW CLICKABLE -->
+                                        <img src="${room.img}"
+                                             onerror="this.onerror=null; this.src='https://placehold.co/150x100/A0A0A0/fff?text=Room+Placeholder';"
+                                             alt="${room.type} image"
+                                             class="w-24 h-16 object-cover rounded-md shadow clickable-img"
+                                             onclick="openModal(this.src, this.alt)">
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-secondary-gold mb-8">
+                    <p class="text-sm font-semibold text-gray-700">⚠️ Room fares are not including GST and other applicable charges.</p>
+                </div>
+
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4 mt-6">General Facilities Included</h3>
+                <ul class="space-y-2 text-lg text-gray-700 list-none">
+                    ${[
+                        '24 hours cold and hot water service',
+                        'Modern and comfortable A/C and Non A/C rooms.',
+                        'Booking available through site and telephone.',
+                        'Car parking facilities',
+                        'Swimming Pool available',
+                        'A/C conference hall',
+                        'Restaurant available',
+                        'Room service available.'
+                    ].map(item => `<li class="flex items-start"><span class="text-primary-green mr-3 text-2xl">•</span> ${item}</li>`).join('')}
+                </ul>
+            `,
+
+            // --- 3. FACILITIES PAGE ---
+            facilities: `
+                <h2 class="text-4xl font-extrabold text-primary-green mb-6 border-b pb-2">World-Class Facilities & Services</h2>
+
+                <!-- Facilities Image 1 (Top) - NOW CLICKABLE -->
+                <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=391765104553100"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x400/10b981/fff?text=Resort+Lobby+View';"
+                    alt="Resort Entrance/Lobby"
+                    class="w-full rounded-xl shadow-lg mb-6 max-h-96 object-cover clickable-img"
+                    onclick="openModal(this.src, this.alt)">
+
+
+                <div class="bg-blue-50 p-6 rounded-xl shadow-md mb-8 border-l-4 border-blue-500">
+                    <p class="text-gray-700 leading-relaxed">
+                        The all round experience of any place encompasses the location, facilities and the services it has to offer. Fortunately, UDDYAG VILLA HOLIDAY RESORT satisfies all the aspects that makes the visit a memorable one along with exhibiting flair in architecture, amenities, food and personalised service. With beautiful rooms, the accommodation is well laid out and tastefully furnished. Fully marbled floors with wall to wall carpets give a cosy feel to the rooms. Each of the rooms is equipped with a telephone (direct dialing with STD / ISD facility) and color television (with in-house programme / satellite channel.)
+                    </p>
+                </div>
+
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-4">Detailed Service List</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <ul class="space-y-3 text-lg text-gray-700 list-none">
+                        ${[
+                            '24 hours cold and hot water service',
+                            'Modern and comfortable A/C and Non A/C rooms.',
+                            'Booking available through site and telephone.',
+                            'Car parking facilities',
+                            'Swimming Pool available'
+                        ].map(item => `<li class="flex items-start"><span class="text-primary-green mr-3 text-2xl">•</span> ${item}</li>`).join('')}
+                    </ul>
+                    <ul class="space-y-3 text-lg text-gray-700 list-none">
+                        ${[
+                            'A/C conference hall',
+                            'Restaurant available',
+                            'Bengali, Chinese, Indian food available',
+                            'Room service available.'
+                        ].map(item => `<li class="flex items-start"><span class="text-primary-green mr-3 text-2xl">•</span> ${item}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Facilities Image 2 (Bottom Right) - NOW CLICKABLE -->
+                <div class="flex justify-end mt-8">
+                    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=391765147886429"
+                        onerror="this.onerror=null; this.src='https://placehold.co/300x400/f59e0b/fff?text=Swimming+Pool';"
+                        alt="Resort Swimming Pool"
+                        class="w-full max-w-xs rounded-xl shadow-xl border-4 border-gray-100 object-cover clickable-img"
+                        onclick="openModal(this.src, this.alt)">
+                </div>
+            `,
+
+            // --- 4. DIFFERENT TYPES OF IMAGES (Gallery) ---
+            room_images: `
+                <h2 class="text-4xl font-extrabold text-secondary-gold mb-6 border-b pb-2">Resort Photo Gallery</h2>
+                <p class="text-xl text-gray-700 mb-8">Explore different views of UDDYAG VILLA HOLIDAY RESORT, including exteriors, dining areas, and scenic spots. Click any image to enlarge!</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${galleryImages.map((img, index) => `
+                        <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-xl hover:scale-[1.03]">
+                            <!-- Gallery Image - NOW CLICKABLE -->
+                            <img src="${img}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/8B5CF6/fff?text=Image+${index + 1}+Loading+Failed';"
+                                 alt="Resort View ${index + 1}"
+                                 class="w-full h-56 object-cover clickable-img"
+                                 onclick="openModal(this.src, this.alt)">
+                            <div class="p-3 text-center">
+                                <p class="text-sm font-medium text-gray-600">Resort View ${index + 1}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `,
+
+            // --- 5. TOURISM PAGE (Mock) ---
+            tourism: `
+                <h2 class="text-4xl font-extrabold text-primary-green mb-6 border-b pb-2">Local Tourism & Sightseeing in Murshidabad</h2>
+                <p class="text-xl text-gray-700 mb-8">Murshidabad is a historical gem! We offer guidance and packages to explore the magnificent heritage sites nearby.</p>
+
+                <div class="space-y-6">
+                    <div class="p-4 bg-gray-100 rounded-lg shadow-inner">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Hazarduari Palace</h3>
+                        <p class="text-gray-600">The crown jewel of Murshidabad, famous for its thousand doors. A must-visit landmark just a short drive from the resort.</p>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg shadow-inner">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Moti Jheel</h3>
+                        <p class="text-gray-600">The beautiful Moti Jheel (Pearl Lake) is right next to our bypass road location, offering serene views and boating opportunities.</p>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg shadow-inner">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Jafarganj Cemetery</h3>
+                        <p class="text-gray-600">Explore the history of the Nawabs and their family at this historically significant cemetery.</p>
+                    </div>
+                </div>
+                <button class="mt-8 bg-secondary-gold text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-yellow-600 transition duration-300 transform hover:scale-105">
+                    Book a Guided Tour Now
+                </button>
+            `,
+
+            // --- 6. CONNECTIONS PAGE (Mock) ---
+            connections: `
+                <h2 class="text-4xl font-extrabold text-primary-green mb-6 border-b pb-2">Travel Connections & Accessibility</h2>
+                <p class="text-xl text-gray-700 mb-8">UDDYAG VILLA is strategically located for easy access via all major transport routes in West Bengal.</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-green-50 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-primary-green mb-3">By Rail</h3>
+                        <p class="text-gray-700">The nearest major railway station is Murshidabad (MP) which is approximately 5 km away. Taxi services are readily available from the station.</p>
+                    </div>
+                    <div class="p-6 bg-green-50 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-primary-green mb-3">By Road</h3>
+                        <p class="text-gray-700">We are located right on the Moti Jhil Bypass Road, offering excellent connectivity to NH 12 and other state highways.</p>
+                    </div>
+                    <div class="p-6 bg-green-50 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-primary-green mb-3">By Air</h3>
+                        <p class="text-gray-700">The nearest airport is Netaji Subhas Chandra Bose International Airport (CCU) in Kolkata, about 200 km away. Private hire or bus connections are required.</p>
+                    </div>
+                </div>
+            `,
+
+            // --- 7. CONTACT US PAGE (Mock) ---
+            contact_us: `
+                <h2 class="text-4xl font-extrabold text-secondary-gold mb-6 border-b pb-2">Contact Us & Reservations</h2>
+                <p class="text-xl text-gray-700 mb-8">We look forward to hearing from you. Get in touch for booking inquiries, large groups, or any special requests.</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Location</h3>
+                        <p class="text-lg text-gray-600 font-semibold">UDDYAG VILLA HOLIDAY RESORT</p>
+                        <p class="text-gray-600">Moti Jhil Bypass Road, Lalbagh,</p>
+                        <p class="text-gray-600">Murshidabad, West Bengal</p>
+                        <a href="https://maps.google.com/?q=UDDYAG+VILLA+HOLIDAY+RESORT" target="_blank" class="mt-3 inline-block text-primary-green hover:underline font-medium">View on Map (External Link)</a>
+                    </div>
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Contact Details</h3>
+                        <p class="text-lg text-gray-600">📞 Phone: +91 98765 43210 (Reservations)</p>
+                        <p class="text-lg text-gray-600">📧 Email: info@uddyagvillaresort.in</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-primary-green text-white rounded-xl shadow-lg">
+                    <h3 class="text-3xl font-bold mb-2">Ready to Book?</h3>
+                    <p class="text-lg">Call us or use our online booking system available via phone. We are waiting to host you!</p>
+                </div>
+            `
+        };
+
+        // Function to navigate between pages
+        function navigateTo(pageId) {
+            // Update content
+            contentArea.innerHTML = pages[pageId] || `<div class="text-red-500 text-center text-xl p-10">Content for "${pageId.toUpperCase()}" is not available.</div>`;
+
+            // Update active link styling
+            navLinks.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('bg-primary-green', 'font-semibold');
+                    link.classList.remove('hover:bg-emerald-600');
+                } else {
+                    link.classList.remove('bg-primary-green', 'font-semibold');
+                    link.classList.add('hover:bg-emerald-600');
+                }
+            });
+
+            // Special styling for home page: full width background
+            if (pageId === 'home') {
+                contentArea.classList.add('bg-home', 'bg-cover', 'bg-fixed', 'bg-center');
+                contentArea.classList.remove('bg-white');
+            } else {
+                contentArea.classList.remove('bg-home', 'bg-cover', 'bg-fixed', 'bg-center');
+                contentArea.classList.add('bg-white');
+            }
+
+            // Scroll to top of content
+            contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial load: show the Home page
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+
+        // Close modal on escape key press
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && imageModal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
